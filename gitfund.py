@@ -587,6 +587,7 @@ def main():
 
     if env_files:
         log.info("已加载配置：%s", "，".join(env_files))
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     log.info("数据目录：%s", DATA_DIR)
 
     if args.once:
