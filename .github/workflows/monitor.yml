@@ -2,7 +2,7 @@ name: gitfund monitor
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
@@ -27,17 +27,12 @@ jobs:
           restore-keys: |
             gitfund-state-
 
-      - name: Run monitor until 6-hour window ends
+      - name: Run one check
         env:
           QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
           QQ_AUTH_CODE: ${{ secrets.QQ_AUTH_CODE }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: |
-          # 持续循环检查，运行 5 小时 50 分钟后正常结束，等待下一次 6 小时定时任务重启
-          timeout 21000 python3 gitfund.py --min-interval 60 --max-interval 120 || code=$?
-          if [ "${code:-0}" -ne 0 ] && [ "${code:-0}" -ne 124 ]; then
-            exit "${code}"
-          fi
+        run: python3 gitfund.py --once
 
       - name: Clean up lock file
         if: always()
