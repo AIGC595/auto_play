@@ -15,7 +15,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
 
@@ -27,9 +27,18 @@ jobs:
           restore-keys: |
             gitfund-state-
 
-      - name: Run one check
+      - name: Run monitor for ~4 minutes
         env:
           QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
           QQ_AUTH_CODE: ${{ secrets.QQ_AUTH_CODE }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: python3 gitfund.py --once
+        run: |
+          # 持续循环检查约 4 分钟（间隔 60-120 秒），随后由下一轮定时任务重启
+          timeout 250 python3 gitfund.py --min-interval 60 --max-interval 120 || code=$?
+          if [ "${code:-0}" -ne 0 ] && [ "${code:-0}" -ne 124 ]; then
+            exit "${code}"
+          fi
+
+      - name: Clean up lock file
+        if: always()
+        run: rm -f gitfund_monitor_data/.run.lock
