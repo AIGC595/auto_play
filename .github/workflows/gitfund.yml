@@ -1,4 +1,4 @@
-name: auto_play monitor
+name: gitfund monitor
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: auto-play-monitor
+  group: gitfund-monitor
   cancel-in-progress: false
 
 permissions:
