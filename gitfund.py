@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""极星会活动监控（独立脚本，仅依赖 Python 标准库）。
+"""活动监控（独立脚本，仅依赖 Python 标准库）。
 
 功能：
   1. 发现新活动时发送邮件（含报名状态）；
@@ -440,7 +440,7 @@ def run_check():
             if mail_configured():
                 try:
                     send_mail(
-                        "[极星会监控] 连续抓取失败",
+                        "[活动监控] 连续抓取失败",
                         f"<p>监控已连续 {state['fail_streak']} 次抓取失败。</p>"
                         f"<pre>{html.escape(str(exc))}</pre>",
                     )
@@ -504,7 +504,7 @@ def run_check():
             log.warning("邮件未配置，新活动保留为待提醒")
             return 0
 
-        subject = f"极星会：{len(new_rows)} 个新活动"
+        subject = f"活动监控：{len(new_rows)} 个新活动"
         try:
             send_mail(subject, build_email_html(new_rows))
         except Exception:
@@ -537,7 +537,7 @@ def run_check():
             log.warning("%s 个活动开始报名，但邮件未配置，下轮重试", len(opened_rows))
             save_state(state)
             return 0
-        subject = f"极星会：{len(opened_rows)} 个活动开始报名"
+        subject = f"活动监控：{len(opened_rows)} 个活动开始报名"
         try:
             send_mail(subject, build_email_html(opened_rows, heading="开始报名"))
         except Exception:
@@ -554,7 +554,7 @@ def run_check():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="极星会活动监控（独立运行版）")
+    parser = argparse.ArgumentParser(description="活动监控（独立运行版）")
     parser.add_argument("--once", action="store_true", help="只检查一次后退出")
     parser.add_argument("--test-mail", action="store_true", help="发送测试邮件后退出")
     parser.add_argument(
@@ -574,7 +574,7 @@ def main():
             return 2
         try:
             send_mail(
-                "[极星会监控] 测试邮件",
+                "[活动监控] 测试邮件",
                 "<p>SMTP 配置正常，新活动与报名开始提醒会发送到这个邮箱。</p>",
             )
         except Exception:
