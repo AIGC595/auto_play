@@ -16,12 +16,10 @@
 """
 
 import argparse
-import hashlib
 import html
 import json
 import logging
 import os
-import random
 import smtplib
 import sys
 import time
@@ -40,9 +38,6 @@ ENV_CANDIDATES = (
     SCRIPT_DIR.parent / "backend" / ".env",
 )
 API_BASE = "https://api.itkol.top"
-APP_ID = "[REDACTED]"
-API_KEY = "[REDACTED]"
-APP_VERSION = "gitfund_web"
 ACTIVITY_URL = "https://www.gitfund.cn/activity/{}"
 STATE_FILE = DATA_DIR / "state.json"
 HISTORY_FILE = DATA_DIR / "new_activities.json"
@@ -113,28 +108,15 @@ def release_lock():
         pass
 
 
-def signed_headers():
-    ts = round(time.time(), 3)
-    ts_str = f"{ts:.3f}".rstrip("0").rstrip(".")
-    nonce = random.randint(1000, 1999)
-    signature = hashlib.md5(f"{nonce}{ts_str}{API_KEY}".encode("utf-8")).hexdigest()
-    return {
-        "X-App-Id": APP_ID,
-        "X-Timestamp": ts_str,
-        "X-Nonce": str(nonce),
-        "X-Version": APP_VERSION,
-        "X-Signature": signature,
-        "Content-Type": "application/x-www-form-urlencoded",
-        "User-Agent": "gitfund-monitor/2.0",
-    }
+def request_headers():
+    return {"User-Agent": "gitfund-monitor/2.0"}
 
 
-# 忽略环境变量中的 http(s)_proxy，避免服务器上的代理拒绝 CONNECT 请求
 _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 def api_get(path):
-    request = urllib.request.Request(API_BASE + path, headers=signed_headers())
+    request = urllib.request.Request(API_BASE + path, headers=request_headers())
     with _OPENER.open(request, timeout=HTTP_TIMEOUT) as response:
         payload = json.loads(response.read().decode("utf-8"))
     if payload.get("code") != 200:

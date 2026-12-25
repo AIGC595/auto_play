@@ -1,12 +1,12 @@
-name: gitfund monitor
+name: auto_play monitor
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 */4 * * *"
   workflow_dispatch:
 
 concurrency:
-  group: gitfund-monitor
+  group: auto-play-monitor
   cancel-in-progress: false
 
 permissions:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
 
@@ -27,12 +27,12 @@ jobs:
           restore-keys: |
             gitfund-state-
 
-      - name: Run one check
+      - name: Run monitor
         env:
           QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
           QQ_AUTH_CODE: ${{ secrets.QQ_AUTH_CODE }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: python3 gitfund.py --once
+        run: python3 gitfund.py
 
       - name: Clean up lock file
         if: always()
