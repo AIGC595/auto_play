@@ -19,7 +19,7 @@ jobs:
 
   segment_002:
     needs: segment_001
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -27,7 +27,7 @@ jobs:
 
   segment_003:
     needs: segment_002
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -35,7 +35,7 @@ jobs:
 
   segment_004:
     needs: segment_003
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -43,7 +43,7 @@ jobs:
 
   segment_005:
     needs: segment_004
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -51,7 +51,7 @@ jobs:
 
   segment_006:
     needs: segment_005
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -59,7 +59,7 @@ jobs:
 
   segment_007:
     needs: segment_006
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -67,7 +67,7 @@ jobs:
 
   segment_008:
     needs: segment_007
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -75,7 +75,7 @@ jobs:
 
   segment_009:
     needs: segment_008
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -83,7 +83,7 @@ jobs:
 
   segment_010:
     needs: segment_009
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -91,7 +91,7 @@ jobs:
 
   segment_011:
     needs: segment_010
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -99,7 +99,7 @@ jobs:
 
   segment_012:
     needs: segment_011
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -107,7 +107,7 @@ jobs:
 
   segment_013:
     needs: segment_012
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -115,7 +115,7 @@ jobs:
 
   segment_014:
     needs: segment_013
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -123,7 +123,7 @@ jobs:
 
   segment_015:
     needs: segment_014
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -131,7 +131,7 @@ jobs:
 
   segment_016:
     needs: segment_015
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -139,7 +139,7 @@ jobs:
 
   segment_017:
     needs: segment_016
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -147,7 +147,7 @@ jobs:
 
   segment_018:
     needs: segment_017
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -155,7 +155,7 @@ jobs:
 
   segment_019:
     needs: segment_018
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -163,7 +163,7 @@ jobs:
 
   segment_020:
     needs: segment_019
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -171,7 +171,7 @@ jobs:
 
   segment_021:
     needs: segment_020
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -179,7 +179,7 @@ jobs:
 
   segment_022:
     needs: segment_021
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -187,7 +187,7 @@ jobs:
 
   segment_023:
     needs: segment_022
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -195,7 +195,7 @@ jobs:
 
   segment_024:
     needs: segment_023
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -203,7 +203,7 @@ jobs:
 
   segment_025:
     needs: segment_024
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -211,7 +211,7 @@ jobs:
 
   segment_026:
     needs: segment_025
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -219,7 +219,7 @@ jobs:
 
   segment_027:
     needs: segment_026
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -227,7 +227,7 @@ jobs:
 
   segment_028:
     needs: segment_027
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -235,7 +235,7 @@ jobs:
 
   segment_029:
     needs: segment_028
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -243,7 +243,7 @@ jobs:
 
   segment_030:
     needs: segment_029
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -251,7 +251,7 @@ jobs:
 
   segment_031:
     needs: segment_030
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -259,7 +259,7 @@ jobs:
 
   segment_032:
     needs: segment_031
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -267,7 +267,7 @@ jobs:
 
   segment_033:
     needs: segment_032
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -275,7 +275,7 @@ jobs:
 
   segment_034:
     needs: segment_033
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -283,7 +283,7 @@ jobs:
 
   segment_035:
     needs: segment_034
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -291,7 +291,7 @@ jobs:
 
   segment_036:
     needs: segment_035
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -299,7 +299,7 @@ jobs:
 
   segment_037:
     needs: segment_036
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -307,7 +307,7 @@ jobs:
 
   segment_038:
     needs: segment_037
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -315,7 +315,7 @@ jobs:
 
   segment_039:
     needs: segment_038
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -323,7 +323,7 @@ jobs:
 
   segment_040:
     needs: segment_039
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -331,7 +331,7 @@ jobs:
 
   segment_041:
     needs: segment_040
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -339,7 +339,7 @@ jobs:
 
   segment_042:
     needs: segment_041
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -347,7 +347,7 @@ jobs:
 
   segment_043:
     needs: segment_042
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -355,7 +355,7 @@ jobs:
 
   segment_044:
     needs: segment_043
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -363,7 +363,7 @@ jobs:
 
   segment_045:
     needs: segment_044
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -371,7 +371,7 @@ jobs:
 
   segment_046:
     needs: segment_045
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -379,7 +379,7 @@ jobs:
 
   segment_047:
     needs: segment_046
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -387,7 +387,7 @@ jobs:
 
   segment_048:
     needs: segment_047
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -395,7 +395,7 @@ jobs:
 
   segment_049:
     needs: segment_048
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -403,7 +403,7 @@ jobs:
 
   segment_050:
     needs: segment_049
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -411,7 +411,7 @@ jobs:
 
   segment_051:
     needs: segment_050
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -419,7 +419,7 @@ jobs:
 
   segment_052:
     needs: segment_051
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -427,7 +427,7 @@ jobs:
 
   segment_053:
     needs: segment_052
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -435,7 +435,7 @@ jobs:
 
   segment_054:
     needs: segment_053
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -443,7 +443,7 @@ jobs:
 
   segment_055:
     needs: segment_054
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -451,7 +451,7 @@ jobs:
 
   segment_056:
     needs: segment_055
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -459,7 +459,7 @@ jobs:
 
   segment_057:
     needs: segment_056
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -467,7 +467,7 @@ jobs:
 
   segment_058:
     needs: segment_057
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -475,7 +475,7 @@ jobs:
 
   segment_059:
     needs: segment_058
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -483,7 +483,7 @@ jobs:
 
   segment_060:
     needs: segment_059
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -491,7 +491,7 @@ jobs:
 
   segment_061:
     needs: segment_060
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -499,7 +499,7 @@ jobs:
 
   segment_062:
     needs: segment_061
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -507,7 +507,7 @@ jobs:
 
   segment_063:
     needs: segment_062
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -515,7 +515,7 @@ jobs:
 
   segment_064:
     needs: segment_063
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -523,7 +523,7 @@ jobs:
 
   segment_065:
     needs: segment_064
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -531,7 +531,7 @@ jobs:
 
   segment_066:
     needs: segment_065
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -539,7 +539,7 @@ jobs:
 
   segment_067:
     needs: segment_066
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -547,7 +547,7 @@ jobs:
 
   segment_068:
     needs: segment_067
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -555,7 +555,7 @@ jobs:
 
   segment_069:
     needs: segment_068
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -563,7 +563,7 @@ jobs:
 
   segment_070:
     needs: segment_069
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -571,7 +571,7 @@ jobs:
 
   segment_071:
     needs: segment_070
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -579,7 +579,7 @@ jobs:
 
   segment_072:
     needs: segment_071
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -587,7 +587,7 @@ jobs:
 
   segment_073:
     needs: segment_072
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -595,7 +595,7 @@ jobs:
 
   segment_074:
     needs: segment_073
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -603,7 +603,7 @@ jobs:
 
   segment_075:
     needs: segment_074
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -611,7 +611,7 @@ jobs:
 
   segment_076:
     needs: segment_075
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -619,7 +619,7 @@ jobs:
 
   segment_077:
     needs: segment_076
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -627,7 +627,7 @@ jobs:
 
   segment_078:
     needs: segment_077
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -635,7 +635,7 @@ jobs:
 
   segment_079:
     needs: segment_078
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -643,7 +643,7 @@ jobs:
 
   segment_080:
     needs: segment_079
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -651,7 +651,7 @@ jobs:
 
   segment_081:
     needs: segment_080
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -659,7 +659,7 @@ jobs:
 
   segment_082:
     needs: segment_081
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -667,7 +667,7 @@ jobs:
 
   segment_083:
     needs: segment_082
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -675,7 +675,7 @@ jobs:
 
   segment_084:
     needs: segment_083
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -683,7 +683,7 @@ jobs:
 
   segment_085:
     needs: segment_084
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -691,7 +691,7 @@ jobs:
 
   segment_086:
     needs: segment_085
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -699,7 +699,7 @@ jobs:
 
   segment_087:
     needs: segment_086
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -707,7 +707,7 @@ jobs:
 
   segment_088:
     needs: segment_087
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -715,7 +715,7 @@ jobs:
 
   segment_089:
     needs: segment_088
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -723,7 +723,7 @@ jobs:
 
   segment_090:
     needs: segment_089
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -731,7 +731,7 @@ jobs:
 
   segment_091:
     needs: segment_090
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -739,7 +739,7 @@ jobs:
 
   segment_092:
     needs: segment_091
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -747,7 +747,7 @@ jobs:
 
   segment_093:
     needs: segment_092
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -755,7 +755,7 @@ jobs:
 
   segment_094:
     needs: segment_093
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -763,7 +763,7 @@ jobs:
 
   segment_095:
     needs: segment_094
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -771,7 +771,7 @@ jobs:
 
   segment_096:
     needs: segment_095
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -779,7 +779,7 @@ jobs:
 
   segment_097:
     needs: segment_096
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -787,7 +787,7 @@ jobs:
 
   segment_098:
     needs: segment_097
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -795,7 +795,7 @@ jobs:
 
   segment_099:
     needs: segment_098
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -803,7 +803,7 @@ jobs:
 
   segment_100:
     needs: segment_099
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -811,7 +811,7 @@ jobs:
 
   segment_101:
     needs: segment_100
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -819,7 +819,7 @@ jobs:
 
   segment_102:
     needs: segment_101
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -827,7 +827,7 @@ jobs:
 
   segment_103:
     needs: segment_102
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -835,7 +835,7 @@ jobs:
 
   segment_104:
     needs: segment_103
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -843,7 +843,7 @@ jobs:
 
   segment_105:
     needs: segment_104
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -851,7 +851,7 @@ jobs:
 
   segment_106:
     needs: segment_105
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -859,7 +859,7 @@ jobs:
 
   segment_107:
     needs: segment_106
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -867,7 +867,7 @@ jobs:
 
   segment_108:
     needs: segment_107
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -875,7 +875,7 @@ jobs:
 
   segment_109:
     needs: segment_108
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -883,7 +883,7 @@ jobs:
 
   segment_110:
     needs: segment_109
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -891,7 +891,7 @@ jobs:
 
   segment_111:
     needs: segment_110
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -899,7 +899,7 @@ jobs:
 
   segment_112:
     needs: segment_111
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -907,7 +907,7 @@ jobs:
 
   segment_113:
     needs: segment_112
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -915,7 +915,7 @@ jobs:
 
   segment_114:
     needs: segment_113
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -923,7 +923,7 @@ jobs:
 
   segment_115:
     needs: segment_114
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -931,7 +931,7 @@ jobs:
 
   segment_116:
     needs: segment_115
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -939,7 +939,7 @@ jobs:
 
   segment_117:
     needs: segment_116
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -947,7 +947,7 @@ jobs:
 
   segment_118:
     needs: segment_117
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -955,7 +955,7 @@ jobs:
 
   segment_119:
     needs: segment_118
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -963,7 +963,7 @@ jobs:
 
   segment_120:
     needs: segment_119
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -971,7 +971,7 @@ jobs:
 
   segment_121:
     needs: segment_120
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -979,7 +979,7 @@ jobs:
 
   segment_122:
     needs: segment_121
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -987,7 +987,7 @@ jobs:
 
   segment_123:
     needs: segment_122
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -995,7 +995,7 @@ jobs:
 
   segment_124:
     needs: segment_123
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1003,7 +1003,7 @@ jobs:
 
   segment_125:
     needs: segment_124
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1011,7 +1011,7 @@ jobs:
 
   segment_126:
     needs: segment_125
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1019,7 +1019,7 @@ jobs:
 
   segment_127:
     needs: segment_126
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1027,7 +1027,7 @@ jobs:
 
   segment_128:
     needs: segment_127
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1035,7 +1035,7 @@ jobs:
 
   segment_129:
     needs: segment_128
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1043,7 +1043,7 @@ jobs:
 
   segment_130:
     needs: segment_129
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1051,7 +1051,7 @@ jobs:
 
   segment_131:
     needs: segment_130
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1059,7 +1059,7 @@ jobs:
 
   segment_132:
     needs: segment_131
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1067,7 +1067,7 @@ jobs:
 
   segment_133:
     needs: segment_132
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1075,7 +1075,7 @@ jobs:
 
   segment_134:
     needs: segment_133
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1083,7 +1083,7 @@ jobs:
 
   segment_135:
     needs: segment_134
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1091,7 +1091,7 @@ jobs:
 
   segment_136:
     needs: segment_135
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1099,7 +1099,7 @@ jobs:
 
   segment_137:
     needs: segment_136
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
@@ -1107,7 +1107,7 @@ jobs:
 
   segment_138:
     needs: segment_137
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/monitor-segment.yml
     with:
       monitor: gitfund
