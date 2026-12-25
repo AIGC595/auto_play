@@ -1,20 +1,3 @@
-#!/usr/bin/env python3
-"""活动监控（独立脚本，仅依赖 Python 标准库）。
-
-功能：
-  1. 发现新活动时发送邮件（含报名状态）；
-  2. 已发布活动的报名开始时间到达时，单独发送「开始报名」邮件；
-  3. 状态持久化，重启不重复提醒。
-
-用法：
-  python gitfund_monitor_standalone.py            # 持续监控（Ctrl+C 停止）
-  python gitfund_monitor_standalone.py --once     # 只检查一次
-  python gitfund_monitor_standalone.py --test-mail
-
-邮件配置：在脚本同目录放 .env（QQ_EMAIL / QQ_AUTH_CODE / MAIL_TO），
-或在脚本上级目录的 backend/.env 中配置。
-"""
-
 import argparse
 import hashlib
 import html
