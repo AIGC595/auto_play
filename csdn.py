@@ -1,7 +1,8 @@
 import random
 import time
+import logging
 import os
-from datetime import datetime
+import sys
 from pathlib import Path
 
 import requests
@@ -15,6 +16,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+LOGGER = logging.getLogger("csdn-standalone-monitor")
 ENV_CANDIDATES = (
     SCRIPT_DIR / '.env',
     SCRIPT_DIR.parent / 'backend' / '.env',
@@ -64,12 +66,25 @@ UA_LIST = [
 # 日志工具
 # ──────────────────────────────────────────────
 
+def setup_logging():
+    LOGGER.setLevel(logging.INFO)
+    if sys.stdout is not None:
+        console = logging.StreamHandler()
+        console.setFormatter(
+            logging.Formatter("%(asctime)s %(levelname)s %(message)s")
+        )
+        LOGGER.addHandler(console)
+
+
 def log(message, log_type='info'):
     """输出日志到控制台"""
-    timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    symbol_map = {'info': 'ℹ', 'success': '✓', 'warning': '⚠', 'error': '✗'}
-    symbol = symbol_map.get(log_type, '•')
-    print(f'[{timestamp}] {symbol} {message}')
+    level_map = {
+        'info': logging.INFO,
+        'success': logging.INFO,
+        'warning': logging.WARNING,
+        'error': logging.ERROR,
+    }
+    LOGGER.log(level_map.get(log_type, logging.INFO), message)
 
 
 # ──────────────────────────────────────────────
@@ -163,7 +178,11 @@ def visit_url(url, max_retries=3):
 def main():
     """主函数"""
     env_files = load_env()
-    base_url = os.environ.get('CSDN_BASE_URL', '').strip()
+    setup_logging()
+    base_url = (
+        os.environ.get('csdn_BASE_URL')
+        or os.environ.get('CSDN_BASE_URL', '')
+    ).strip()
     if not base_url:
         log('请配置 CSDN_BASE_URL（脚本同目录 .env、backend/.env 或系统环境变量）', 'error')
         return 2

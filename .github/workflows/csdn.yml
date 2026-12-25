@@ -1,4 +1,4 @@
-name: CSDN monitor
+name: csdn monitor
 
 on:
   schedule:
@@ -26,7 +26,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --disable-pip-version-check requests lxml
 
-      - name: Run CSDN monitor
+      - name: Run csdn monitor
         env:
-          CSDN_BASE_URL: ${{ secrets.CSDN_BASE_URL }}
-        run: python3 csdn.py
+          csdn_BASE_URL: ${{ secrets.csdn_BASE_URL }}
+        run: python3 -u csdn.py
