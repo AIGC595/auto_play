@@ -13,9 +13,9 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  check_1:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 1
     steps:
       - uses: actions/checkout@v4
 
@@ -35,6 +35,106 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python3 gitfund.py
 
+      - name: Clean up lock file
+        if: always()
+        run: rm -f gitfund_monitor_data/.run.lock
+
+  check_2:
+    needs: check_1
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore monitor state
+        uses: actions/cache@v4
+        with:
+          path: gitfund_monitor_data
+          key: gitfund-state-${{ github.run_id }}
+          restore-keys: |
+            gitfund-state-
+      - name: Run monitor
+        env:
+          GITFUND_API_KEY: ${{ secrets.GITFUND_API_KEY }}
+          QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
+          QQ_AUTH_CODE: ${{ secrets.QQ_AUTH_CODE }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 gitfund.py
+      - name: Clean up lock file
+        if: always()
+        run: rm -f gitfund_monitor_data/.run.lock
+
+  check_3:
+    needs: check_2
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore monitor state
+        uses: actions/cache@v4
+        with:
+          path: gitfund_monitor_data
+          key: gitfund-state-${{ github.run_id }}
+          restore-keys: |
+            gitfund-state-
+      - name: Run monitor
+        env:
+          GITFUND_API_KEY: ${{ secrets.GITFUND_API_KEY }}
+          QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
+          QQ_AUTH_CODE: ${{ secrets.QQ_AUTH_CODE }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 gitfund.py
+      - name: Clean up lock file
+        if: always()
+        run: rm -f gitfund_monitor_data/.run.lock
+
+  check_4:
+    needs: check_3
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore monitor state
+        uses: actions/cache@v4
+        with:
+          path: gitfund_monitor_data
+          key: gitfund-state-${{ github.run_id }}
+          restore-keys: |
+            gitfund-state-
+      - name: Run monitor
+        env:
+          GITFUND_API_KEY: ${{ secrets.GITFUND_API_KEY }}
+          QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
+          QQ_AUTH_CODE: ${{ secrets.QQ_AUTH_CODE }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 gitfund.py
+      - name: Clean up lock file
+        if: always()
+        run: rm -f gitfund_monitor_data/.run.lock
+
+  check_5:
+    needs: check_4
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore monitor state
+        uses: actions/cache@v4
+        with:
+          path: gitfund_monitor_data
+          key: gitfund-state-${{ github.run_id }}
+          restore-keys: |
+            gitfund-state-
+      - name: Run monitor
+        env:
+          GITFUND_API_KEY: ${{ secrets.GITFUND_API_KEY }}
+          QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
+          QQ_AUTH_CODE: ${{ secrets.QQ_AUTH_CODE }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 gitfund.py
       - name: Clean up lock file
         if: always()
         run: rm -f gitfund_monitor_data/.run.lock
