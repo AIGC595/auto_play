@@ -64,43 +64,12 @@ UA_LIST = [
 # 日志工具
 # ──────────────────────────────────────────────
 
-def get_log_filename():
-    """获取当前日期对应的日志文件名"""
-    date_str = datetime.now().strftime('%Y-%m-%d')
-    return f'log_{date_str}.txt'
-
-
 def log(message, log_type='info'):
-    """输出日志到控制台和按日期命名的日志文件"""
+    """输出日志到控制台"""
     timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     symbol_map = {'info': 'ℹ', 'success': '✓', 'warning': '⚠', 'error': '✗'}
     symbol = symbol_map.get(log_type, '•')
-    
-    # 控制台输出
     print(f'[{timestamp}] {symbol} {message}')
-    
-    # 写入按日期命名的日志文件
-    try:
-        log_file = get_log_filename()
-        with open(log_file, 'a', encoding='utf-8') as f:
-            f.write(f'[{timestamp}] [{log_type}] {message}\n')
-    except Exception as e:
-        print(f'写入日志文件失败: {e}')
-
-
-def clear_old_logs(days=7):
-    """清理指定天数之前的日志文件"""
-    try:
-        current_time = time.time()
-        for filename in os.listdir('.'):
-            if filename.startswith('log_') and filename.endswith('.txt'):
-                file_path = os.path.join('.', filename)
-                file_mtime = os.path.getmtime(file_path)
-                if current_time - file_mtime > days * 24 * 3600:
-                    os.remove(file_path)
-                    print(f'✅ 已删除旧日志: {filename}')
-    except Exception as e:
-        print(f'清理旧日志失败: {e}')
 
 
 # ──────────────────────────────────────────────
@@ -193,8 +162,6 @@ def visit_url(url, max_retries=3):
 
 def main():
     """主函数"""
-    clear_old_logs(days=7)
-
     env_files = load_env()
     base_url = os.environ.get('CSDN_BASE_URL', '').strip()
     if not base_url:
