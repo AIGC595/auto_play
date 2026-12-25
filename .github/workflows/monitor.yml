@@ -29,6 +29,7 @@ jobs:
 
       - name: Run monitor
         env:
+          GITFUND_API_KEY: ${{ secrets.GITFUND_API_KEY }}
           QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
           QQ_AUTH_CODE: ${{ secrets.QQ_AUTH_CODE }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
