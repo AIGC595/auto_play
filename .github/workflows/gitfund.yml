@@ -2,7 +2,7 @@ name: gitfund monitor
 
 on:
   schedule:
-    - cron: "0 2,6,10,14,18,22 * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
