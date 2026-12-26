@@ -27,22 +27,13 @@ jobs:
         if: ${{ inputs.monitor == 'csdn' }}
         run: python -m pip install --disable-pip-version-check requests lxml
 
-      - name: Restore monitor state
-        if: ${{ inputs.monitor == 'gitfund' }}
-        uses: actions/cache@v4
-        with:
-          path: gitfund_monitor_data
-          key: gitfund-state-${{ github.run_id }}
-          restore-keys: |
-            gitfund-state-
-
       - name: Run CSDN monitor
         if: ${{ inputs.monitor == 'csdn' }}
         env:
           csdn_BASE_URL: ${{ secrets.csdn_BASE_URL }}
         run: python3 -u csdn.py
 
-      - name: Run GitFund monitor
+      - name: Run monitor
         if: ${{ inputs.monitor == 'gitfund' }}
         env:
           GITFUND_API_KEY: ${{ secrets.GITFUND_API_KEY }}
@@ -54,3 +45,4 @@ jobs:
       - name: Clean up lock file
         if: ${{ always() && inputs.monitor == 'gitfund' }}
         run: rm -f gitfund_monitor_data/.run.lock
+
